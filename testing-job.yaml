@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: automated-testing
+spec:
+  template:
+    spec:
+      containers:
+      - name: testing-framework
+        image: automated-testing-framework:latest
+        env:
+        - name: SSO_URL
+          value: "https://example.com/sso/login"
+        - name: USERNAME
+          value: "testuser"
+        - name: PASSWORD
+          value: "testpassword"
+      restartPolicy: Never
+  backoffLimit: 4
